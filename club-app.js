@@ -105,7 +105,7 @@
     var ul = $('caUidLine');
     if (ul) {
       ul.textContent = u
-        ? ('UID ' + (u.uid === undefined ? '-' : u.uid) + ' · 积分 ' + (u.quota || 0) + ' · 余额 ' + (u.balance || 0))
+        ? ('UID ' + (u.uid === undefined ? '-' : u.uid) + ' · 积分 ' + (u.quota || 0) + ' · 余额 ' + (u.balance || 0) + (u.email ? ' · 邮箱已绑定' : ' · 未绑定邮箱'))
         : '登录后可签到、发帖、看消息';
     }
     var bb = $('caBindBox');

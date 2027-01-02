@@ -84,7 +84,7 @@
     clubProfile.hidden = false;
     setText(cpUid, String(u.uid === undefined ? '-' : u.uid));
     setText(cpNick, u.nickname || '-');
-    setText(cpEmail, u.email || '-');
+    setText(cpEmail, u.email ? ('已绑定 · ' + u.email) : '未绑定');
     setText(cpBalance, String(u.balance === undefined ? 0 : u.balance));
     setText(cpQuota, String(u.quota === undefined ? 0 : u.quota));
     setText(cpVip, u.vip_until ? fmtDate(u.vip_until) : '无');
