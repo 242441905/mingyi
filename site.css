@@ -903,14 +903,13 @@ button, a { touch-action: manipulation; }
 /* ============================================================
    置顶双入口：社区 / 赞赏（强调效果）
    ============================================================ */
-.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-@media (max-width: 700px) { .duo { grid-template-columns: 1fr; } }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
 .duo-card {
   position: relative; overflow: hidden; isolation: isolate;
   display: flex; flex-direction: column; align-items: flex-start;
-  min-height: 150px; padding: 20px 22px;
-  border-radius: 22px; text-decoration: none;
+  min-height: 0; padding: 13px 16px;
+  border-radius: 18px; text-decoration: none;
   border: 1px solid rgba(255, 255, 255, .18);
   box-shadow: 0 14px 34px rgba(20, 30, 70, .28);
   transition: transform .3s cubic-bezier(.2, .8, .2, 1), box-shadow .3s;
@@ -943,12 +942,19 @@ button, a { touch-action: manipulation; }
 }
 
 .duo-k { position: relative; z-index: 1; font-family: ui-monospace, monospace; font-size: 9px; letter-spacing: .28em; color: rgba(255, 255, 255, .5); }
-.duo-t { position: relative; z-index: 1; margin-top: 6px; font-size: 36px; font-weight: 700; letter-spacing: .08em; color: #fff; line-height: 1.1; }
-.duo-d { position: relative; z-index: 1; margin-top: 4px; font-size: 12px; color: rgba(255, 255, 255, .62); letter-spacing: .04em; }
-.duo-go { position: relative; z-index: 1; margin-top: auto; padding-top: 12px; font-size: 12px; letter-spacing: .12em; color: #cdd6ff; }
+.duo-t { position: relative; z-index: 1; margin-top: 4px; font-size: 24px; font-weight: 700; letter-spacing: .08em; color: #fff; line-height: 1.1; }
+.duo-d { position: relative; z-index: 1; margin-top: 2px; font-size: 11.5px; color: rgba(255, 255, 255, .62); letter-spacing: .04em; }
+.duo-go { position: relative; z-index: 1; margin-top: auto; padding-top: 8px; font-size: 11.5px; letter-spacing: .12em; color: #cdd6ff; }
 .duo-tip .duo-go { color: #ffd0d9; }
 .duo-club:hover .duo-go { animation: duoNudge .6s ease; }
 @keyframes duoNudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(4px); } }
+@media (max-width: 700px) {
+  .duo-card { padding: 11px 12px; border-radius: 14px; }
+  .duo-k { font-size: 8px; letter-spacing: .14em; }
+  .duo-t { font-size: 20px; }
+  .duo-d { display: none; }
+  .duo-go { font-size: 10.5px; padding-top: 6px; }
+}
 
 /* ============================================================
    全局背景：模糊
