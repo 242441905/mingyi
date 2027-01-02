@@ -2,9 +2,9 @@
    kowal 公益剪辑软件 · 顶部宣传横幅
    ============================================================ */
 .kw-banner {
-  position: relative; display: flex; align-items: center; gap: 10px;
-  width: 100%; padding: 8px 10px; border-radius: 14px; overflow: hidden;
-  font-size: 12px; line-height: 1.3;
+  position: relative; display: flex; align-items: center; gap: 6px;
+  width: 100%; padding: 4px 8px; border-radius: 10px; overflow: hidden;
+  font-size: 10.5px; line-height: 1.25;
   box-sizing: border-box;
 }
 body.club .kw-banner {
@@ -22,8 +22,8 @@ body:not(.club) .kw-banner {
 }
 
 .kw-zan {
-  flex: none; display: inline-block; padding: 7px 12px; border-radius: 999px;
-  font-size: 11.5px; font-weight: 700; letter-spacing: .04em; color: #fff; text-decoration: none;
+  flex: none; display: inline-block; padding: 4px 9px; border-radius: 999px;
+  font-size: 10.5px; font-weight: 700; letter-spacing: .04em; color: #fff; text-decoration: none;
   background: linear-gradient(120deg, #ff5f8f, #7a6bff);
   box-shadow: 0 4px 16px rgba(255, 95, 143, .45);
   animation: kwPulse 2.2s ease-in-out infinite;
@@ -46,32 +46,32 @@ body:not(.club) .kw-banner {
 }
 .kw-track b { font-weight: 600; }
 .kw-dot {
-  display: inline-block; width: 4px; height: 4px; border-radius: 50%;
-  background: currentColor; opacity: .35; margin: 0 9px; vertical-align: middle;
+  display: inline-block; width: 3px; height: 3px; border-radius: 50%;
+  background: currentColor; opacity: .35; margin: 0 6px; vertical-align: middle;
 }
 @keyframes kwTicker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
 .kw-go {
-  flex: none; font-size: 11px; text-decoration: none; color: inherit;
-  border-bottom: 1px dashed currentColor; padding: 2px 0; white-space: nowrap; opacity: .75;
+  flex: none; font-size: 10px; text-decoration: none; color: inherit;
+  border-bottom: 1px dashed currentColor; padding: 1px 0; white-space: nowrap; opacity: .7;
 }
 .kw-go:hover { opacity: 1; }
 
 .kw-x {
-  flex: none; width: 22px; height: 22px; border-radius: 50%; border: none; background: transparent;
+  flex: none; width: 16px; height: 16px; border-radius: 50%; border: none; background: transparent;
   cursor: pointer; position: relative; opacity: .45; padding: 0;
 }
 .kw-x:hover { opacity: 1; background: rgba(120, 140, 180, .15); }
 .kw-x::before, .kw-x::after {
-  content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 1.3px;
+  content: ""; position: absolute; left: 50%; top: 50%; width: 8px; height: 1.2px;
   background: currentColor; border-radius: 1px;
 }
 .kw-x::before { transform: translate(-50%, -50%) rotate(45deg); }
 .kw-x::after { transform: translate(-50%, -50%) rotate(-45deg); }
 
 @media (max-width: 700px) {
-  .kw-banner { gap: 6px; padding: 6px 8px; border-radius: 12px; font-size: 11px; }
-  .kw-zan { padding: 6px 9px; font-size: 11px; }
+  .kw-banner { gap: 4px; padding: 3px 6px; border-radius: 9px; font-size: 10px; }
+  .kw-zan { padding: 3px 7px; font-size: 10px; }
   .kw-go { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
