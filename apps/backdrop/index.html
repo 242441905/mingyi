@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Backdrop · 液态玻璃实验 — 鸣依</title>
+  <meta name="description" content="io.github.kyant0:backdrop 的液态玻璃视觉实验场：镜片折射、玻璃底栏、玻璃抽屉、玻璃滑块、连续圆角与渐进模糊，含性能档位与降级策略。">
+  <meta name="theme-color" content="#e9eefb">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="backdrop.css">
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('reduced');
+      try {
+        var t = localStorage.getItem('backdrop-tier');
+        if (t === 'mid' || t === 'off') d.setAttribute('data-tier', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#lab">跳到演示</a>
+
+  <div class="back">
+    <a href="../../home.html"><span class="back__dot"></span>返回 鸣依 · 个人引导页</a>
+  </div>
+
+  <header class="head">
+    <span class="tag mono">Implementation · 08</span>
+    <h1 class="head__title">Backdrop<br><span>液态玻璃 · 体验场</span></h1>
+    <p class="head__lead">
+      这一页复刻 <code>io.github.kyant0:backdrop</code> 的视觉语言：把背景取一份副本，模糊后叠到前景，
+      再靠位移与高光做出“看得穿、但被弯折过”的折射感。所有效果都是纯 CSS / JS 现场渲染，可拖动、可切换、可逐级降级。
+    </p>
+    <div class="tier" role="group" aria-label="性能档位">
+      <span class="tier__label mono">档位</span>
+      <button class="tier__btn" type="button" data-tier-btn="high">完整</button>
+      <button class="tier__btn" type="button" data-tier-btn="mid">中</button>
+      <button class="tier__btn" type="button" data-tier-btn="off">关</button>
+      <span class="tier__stat mono" data-tier-stat>blur 16px · sat 170%</span>
+    </div>
+  </header>
+
+  <main class="lab" id="lab">
+
+    <!-- 00 库信息 -->
+    <section class="block">
+      <div class="block__head">
+        <span class="tag mono">00 / Library</span>
+        <h2>它是个 CMP 库，不是 CSS 包</h2>
+        <p>
+          Backdrop 是 Kotlin / Compose Multiplatform 的依赖库，只能在 <code>build.gradle.kts</code> 里生效。
+          静态站点无法 <code>import</code> 它，所以这一页做的是“视觉对位复刻 + 用法说明”，
+          用同一套物理直觉演示它各个组件的样子，而不是真的引入这个依赖。
+        </p>
+      </div>
+
+      <dl class="meta">
+        <div>
+          <dt>Maven 坐标</dt>
+          <dd><code>io.github.kyant0:backdrop</code></dd>
+        </div>
+        <div>
+          <dt>最新稳定版</dt>
+          <dd>2.0.1</dd>
+        </div>
+        <div>
+          <dt>仓库</dt>
+          <dd>Kyant0/AndroidLiquidGlass</dd>
+        </div>
+        <div>
+          <dt>许可</dt>
+          <dd>Apache-2.0</dd>
+        </div>
+        <div>
+          <dt>平台</dt>
+          <dd>Compose Multiplatform</dd>
+        </div>
+        <div>
+          <dt>文档</dt>
+          <dd>kyant.gitbook.io/backdrop</dd>
+        </div>
+      </dl>
+
+      <pre class="code"><code>// build.gradle.kts —— 依赖只加在 commonMain
+kotlin {
+    sourceSets {
+        commonMain.dependencies {
+            implementation("io.github.kyant0:backdrop:2.0.1")
+        }
+    }
+}</code></pre>
+
+      <p class="note">
+        2.0.0 起项目由 Android 库转为 Compose Multiplatform 库：移除 Android 专属效果，
+        新增通用 <code>RuntimeShader</code> 接口与 <code>BackdropEffectScope.runtimeShaderEffect</code> 以便自定义着色器；
+        2.0.1 要求 Compose 1.12.0。具体 API 以官方 Tutorials 为准，本站不复制其代码。
+      </p>
+    </section>
+
+    <!-- 01 Liquid Glass -->
+    <section class="block">
+      <div class="block__head">
+        <span class="tag mono">01 / Liquid Glass</span>
+        <h2>拖动镜片，看背景被折射</h2>
+        <p>
+          镜片内部放着背景的一份副本，并整体放大、反向位移——于是镜片边缘的内容发生位移差，
+          看上去就是“玻璃把后面的东西弯了一点”，再加一圈内高光与左上角反光。
+        </p>
+      </div>
+
+      <div class="stage" data-stage>
+        <div class="stage__art" aria-hidden="true"></div>
+        <div class="stage__grid" aria-hidden="true"></div>
+        <div class="stage__word" aria-hidden="true">BACKDROP</div>
+        <div class="stage__word stage__word--2" aria-hidden="true">LIQUID</div>
+
+        <div class="lens" data-lens role="slider" tabindex="0"
+             aria-label="折射镜片，可拖动或用方向键移动"
+             aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+          <div class="lens__copy" aria-hidden="true">
+            <div class="lens__bg">
+              <div class="lens__grid"></div>
+              <div class="lens__word">BACKDROP</div>
+              <div class="lens__word lens__word--2">LIQUID</div>
+            </div>
+          </div>
+          <span class="lens__gloss" aria-hidden="true"></span>
+        </div>
+
+        <p class="stage__hint mono">DRAG / ← →</p>
+      </div>
+    </section>
+
+    <!-- 02 Glass Bottom Bar -->
+    <section class="block">
+      <div class="block__head">
+        <span class="tag mono">02 / Glass Bottom Bar</span>
+        <h2>底栏：一块真玻璃 + 一颗滑动的药丸</h2>
+        <p>
+          底栏是全页唯一允许大面积 <code>backdrop-filter</code> 的地方之一，尺寸固定，不随滚动重算。
+          选中态药丸只改一个 CSS 变量驱动的 <code>translateX</code>，不触发布局。
+        </p>
+      </div>
+
+      <div class="device" data-device>
+        <div class="device__screen">
+          <h3>Glass Bottom Bar</h3>
+          <p>切换下面的标签，药丸会滑到对应位置。玻璃本身不动，只有内部这一层在移动，所以合成开销很低。</p>
+        </div>
+
+        <div class="gbar glass" data-gbar>
+          <span class="gbar__pill" data-gbar-pill aria-hidden="true"></span>
+          <button class="gbar__btn is-active" type="button" data-gbar-btn><span class="gbar__ico">◎</span><span>首页</span></button>
+          <button class="gbar__btn" type="button" data-gbar-btn><span class="gbar__ico">◇</span><span>作品</span></button>
+          <button class="gbar__btn" type="button" data-gbar-btn><span class="gbar__ico">△</span><span>记录</span></button>
+          <button class="gbar__btn" type="button" data-gbar-btn><span class="gbar__ico">○</span><span>我</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 Glass Bottom Sheet -->
+    <section class="block">
+      <div class="block__head">
+        <span class="tag mono">03 / Glass Bottom Sheet</span>
+        <h2>抽屉：拖得动，也放得下</h2>
+        <p>
+          上拖展开、下拖收起，松手时按位移阈值决定吸附方向。收起态不挂模糊，展开才挂——
+          一个合成层只在真正需要时存在。
+        </p>
+      </div>
+
+      <div class="device" data-device style="min-height:420px">
+        <div class="device__screen">
+          <h3>Glass Bottom Sheet</h3>
+          <p>拖动下方露出的小条，或点“展开”。抽屉展开后仍是半透明的，背后的彩团会透上来。</p>
+        </div>
+
+        <div class="sheet" data-sheet>
+          <div class="sheet__grip" data-sheet-grip role="button" tabindex="0"
+               aria-label="拖动或点击展开抽屉"></div>
+          <div class="sheet__inner">
+            <h3>Sheet 里放的是什么</h3>
+            <p>底部抽屉的常见分工：详情、筛选、操作菜单。玻璃让它不切断与背景的连续感。</p>
+            <ul>
+              <li><b>01</b><span>内容层始终在玻璃之上，透明度只作用在面</span></li>
+              <li><b>02</b><span>圆角只给上沿两角，贴合屏幕边缘</span></li>
+              <li><b>03</b><span>拖拽阶段关掉过渡，松手才交给缓动曲线</span></li>
+            </ul>
+            <button class="cta" type="button" data-sheet-toggle>收起</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 Glass Slider -->
+    <section class="block">
+      <div class="block__head">
+        <span class="tag mono">04 / Glass Slider</span>
+        <h2>滑块：拇指是玻璃，轨道是渐变</h2>
+        <p>
+          轨道填充用 <code>scaleX</code>，拇指用 <code>translate3d</code>，都只写 transform。
+          拖动过程中不读取尺寸，宽度只在初始化与窗口变化时量一次。
+        </p>
+      </div>
+
+      <div class="slider" data-slider role="slider" tabindex="0"
+           aria-label="强度滑块" aria-valuemin="0" aria-valuemax="100" aria-valuenow="42">
+        <div class="slider__track"><span class="slider__fill"></span></div>
+        <span class="slider__thumb" aria-hidden="true"></span>
+      </div>
+      <p class="slider__val mono">强度 <b data-slider-val>42</b> / 100</p>
+    </section>
+
+    <!-- 05 Smoother rounded corners -->
+    <section class="block">
+      <div class="block__head">
+        <span class="tag mono">05 / Smoother rounded corners</span>
+        <h2>圆角不只是切一刀</h2>
+        <p>
+          曲率越连续，边缘越不像被刀切过。四档对比：小圆角到正圆，
+          玻璃的描边与内高光在曲率变化处的表现完全不同。
+        </p>
+      </div>
+
+      <div class="radii">
+        <div class="radii__item"><div class="radii__box radii__box--8"></div><b>8 px</b></div>
+        <div class="radii__item"><div class="radii__box radii__box--26"></div><b>26 px</b></div>
+        <div class="radii__item"><div class="radii__box radii__box--44"></div><b>44 px</b></div>
+        <div class="radii__item"><div class="radii__box radii__box--50"></div><b>50 %</b></div>
+      </div>
+    </section>
+
+    <!-- 06 Progressive blur -->
+    <section class="block">
+      <div class="block__head">
+        <span class="tag mono">06 / Progressive blur</span>
+        <h2>渐进模糊：越往下越糊</h2>
+        <p>
+          库里的做法是叠多层模糊；这里用单层模糊加 <code>mask-image</code> 线性渐隐，
+          视觉几乎等价，但只占一个合成层——这是本页能“不卡”的关键取舍之一。
+        </p>
+      </div>
+
+      <div class="pblur">
+        <div class="pblur__art" aria-hidden="true">
+          <span class="pblur__word">PROGRESSIVE</span>
+          <span class="pblur__word pblur__word--2">BLUR</span>
+        </div>
+        <div class="pblur__veil" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- 07 性能策略 -->
+    <section class="block">
+      <div class="block__head">
+        <span class="tag mono">07 / Performance</span>
+        <h2>“不卡”是怎么换来的</h2>
+        <p>玻璃很贵，贵在每一层模糊都要重新采样背景。下面是这一页的五条硬约束。</p>
+      </div>
+      <ul class="sheet__inner" style="margin-top:18px">
+        <li><b>01</b><span>模糊面积受限：只给底栏、抽屉展开态、滑块与镜片，其余玻璃用半透明渐变 + 内高光模拟。</span></li>
+        <li><b>02</b><span>拖拽不写布局：镜片、药丸、抽屉、滑块全部只改 <code>transform</code> 或 CSS 变量。</span></li>
+        <li><b>03</b><span>演示容器 <code>contain: paint</code>：内部重绘不外溢，滚动时不必整页重合成。</span></li>
+        <li><b>04</b><span>三档降级：中档去掉镜片模糊、模糊半径减半；关档全部转不透明面板。</span></li>
+        <li><b>05</b><span>偏好与能力兜底：<code>prefers-reduced-motion</code> 去过渡；不支持 <code>backdrop-filter</code> 时整体退化为纯色。</span></li>
+      </ul>
+      <p class="note">
+        如果这一页在你的设备上仍然掉帧，把档位切到“关”，画面结构不变，只剩不透明面板——
+        这也正是库在低端机上的推荐做法。
+      </p>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <span>Backdrop · 液态玻璃实验</span>
+    <span>
+      <a href="https://github.com/Kyant0/AndroidLiquidGlass" target="_blank" rel="noopener noreferrer">GitHub</a>
+      ·
+      <a href="https://kyant.gitbook.io/backdrop" target="_blank" rel="noopener noreferrer">Docs</a>
+      ·
+      Apache-2.0
+    </span>
+  </footer>
+
+  <script src="backdrop.js" defer></script>
+</body>
+</html>

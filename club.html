@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>社区 · 鸣依 MAYOI</title>
+<meta name="description" content="鸣依的社区：发帖、评论、点赞与每日签到。">
+<meta name="theme-color" content="#0b0d12">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="club.css">
+</head>
+<body class="club">
+
+<header class="ca-top">
+  <a class="ca-home" href="home.html" aria-label="返回主站" title="返回主站"></a>
+  <div class="ca-search">
+    <i class="ca-ico-search" aria-hidden="true"></i>
+    <input id="caSearch" placeholder="搜索帖子" autocomplete="off">
+  </div>
+  <nav class="ca-tabs" id="caTabs">
+    <button class="on" data-tab="community">社区</button>
+    <button data-tab="shop">商城</button>
+    <button data-tab="messages">消息</button>
+  </nav>
+  <button class="ca-avatar" id="caAvatarBtn" aria-label="我的资料">
+    <span class="ca-avimg" id="caAvatarEl"></span>
+  </button>
+</header>
+
+<main class="ca-main">
+
+  <section class="ca-panel" id="panel-community">
+    <div class="cl-glass ca-pin" id="clubCheckinCard">
+      <div class="ca-pinhead">
+        <span class="cl-lab">PIN · CHECK-IN</span>
+        <h3>每日签到</h3>
+      </div>
+      <p class="club-sub" id="clubCheckinInfo">登录后可以签到</p>
+      <button class="cl-btn" id="clubCheckinBtn" disabled>每日签到</button>
+    </div>
+
+    <div class="ca-bar">
+      <div class="ca-chips" id="caChips">
+        <button class="on" data-cat="all">全部</button>
+        <button data-cat="new">最新</button>
+        <button data-cat="hot">热门</button>
+        <button data-cat="mine">我的</button>
+      </div>
+      <button class="cl-btn ca-composeopen" id="caComposeOpen">发帖</button>
+    </div>
+
+    <div class="club-list cl-feed" id="clubPostsList"><p class="club-sub">加载中…</p></div>
+    <div class="club-detail" id="clubPostDetail" hidden></div>
+  </section>
+
+  <section class="ca-panel" id="panel-shop" hidden>
+    <div class="cl-glass ca-shop">
+      <span class="cl-lab">SHOP</span>
+      <h2>商城</h2>
+      <p>商品、积分兑换、卡密、订单——即将开放。</p>
+      <div class="ca-shopgrid">
+        <div class="ca-shopcard"><b>商品列表</b><span>即将上线</span></div>
+        <div class="ca-shopcard"><b>积分兑换</b><span>即将上线</span></div>
+        <div class="ca-shopcard"><b>兑换卡密</b><span>即将上线</span></div>
+        <div class="ca-shopcard"><b>我的订单</b><span>即将上线</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ca-panel" id="panel-messages" hidden>
+    <div class="cl-glass">
+      <div class="cl-cardhead"><span class="cl-lab">MESSAGES</span><h3>消息</h3></div>
+      <div class="club-list" id="clubMsgList"><p class="club-sub">登录后查看消息</p></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- 发帖浮层 -->
+<div class="ca-sheet" id="caCompose" hidden>
+  <div class="ca-sheet-back" data-close="caCompose"></div>
+  <div class="ca-sheet-box">
+    <button class="ca-x" data-close="caCompose" aria-label="关闭"></button>
+    <div class="cl-cardhead"><span class="cl-lab">NEW THREAD</span><h3>发帖</h3></div>
+    <input id="clubPostTitle" placeholder="标题" maxlength="80">
+    <textarea id="clubPostContent" rows="5" placeholder="写点什么…" maxlength="500"></textarea>
+    <button class="cl-btn wide" id="clubPostBtn">发布</button>
+    <p class="club-msg" id="clubPostMsg"></p>
+  </div>
+</div>
+
+<!-- 个人资料浮层 -->
+<div class="ca-sheet" id="caSheet" hidden>
+  <div class="ca-sheet-back" data-close="caSheet"></div>
+  <div class="ca-sheet-box">
+    <button class="ca-x" data-close="caSheet" aria-label="关闭"></button>
+
+    <div class="ca-prof">
+      <div class="ca-avbig" id="caAvBig"><span id="caAvLetter">未</span></div>
+      <div class="ca-profside">
+        <b class="ca-profname" id="caNameLine">未登录</b>
+        <span class="ca-profu" id="caUidLine">登录后可签到、发帖、看消息</span>
+      </div>
+    </div>
+
+    <div class="ca-hues">
+      <button data-hue="222" style="--h:222"></button>
+      <button data-hue="268" style="--h:268"></button>
+      <button data-hue="332" style="--h:332"></button>
+      <button data-hue="22" style="--h:22"></button>
+      <button data-hue="160" style="--h:160"></button>
+      <button data-hue="196" style="--h:196"></button>
+      <label class="ca-huefile">图片<input type="file" accept="image/*" id="caAvatarFile"></label>
+    </div>
+
+    <div class="ca-nameedit">
+      <input id="caDisplayName" placeholder="改个名字（本机显示）" maxlength="20">
+      <button class="mini-btn" id="caNameSave">保存</button>
+    </div>
+
+    <div class="club-user" id="clubUser">
+      <div class="club-uid">
+        <b id="clubUserName">未登录</b>
+        <span id="clubUserMeta">登录后可签到、发帖、看消息</span>
+      </div>
+    </div>
+
+    <div class="club-profile" id="clubProfile" hidden>
+      <span><i>UID</i><b id="cpUid">-</b></span>
+      <span><i>昵称</i><b id="cpNick">-</b></span>
+      <span><i>邮箱</i><b id="cpEmail">-</b></span>
+      <span><i>余额</i><b id="cpBalance">-</b></span>
+      <span><i>积分</i><b id="cpQuota">-</b></span>
+      <span><i>VIP 至</i><b id="cpVip">-</b></span>
+      <span><i>注册</i><b id="cpCreated">-</b></span>
+      <span><i>最近登录</i><b id="cpLast">-</b></span>
+    </div>
+
+    <div class="club-login" id="clubLoginBox">
+      <input id="clubInputName" placeholder="用户名" autocomplete="username">
+      <input id="clubInputPass" type="password" placeholder="密码（至少8位）" autocomplete="current-password">
+      <div class="cl-btnrow">
+        <button class="cl-btn" id="clubLoginBtn">登录</button>
+        <button class="cl-btn ghost" id="clubRegBtn">注册新账号</button>
+      </div>
+    </div>
+
+    <div class="cl-btnrow" style="margin-top:10px;">
+      <button class="mini-btn" id="clubRefreshBtn" hidden>刷新资料</button>
+      <button class="mini-btn" id="clubLogoutBtn" hidden>退出登录</button>
+    </div>
+    <p class="club-msg" id="clubAuthMsg"></p>
+  </div>
+</div>
+
+<script type="module">
+  import { LiquidClass } from './liquidClass.js';
+  document.querySelectorAll('.cl-glass').forEach(function (el) {
+    try {
+      new LiquidClass(el, {
+        backgroundColor: 'rgba(255,255,255,0.10)',
+        borderRadius: '22px',
+        blur: '8px',
+        brightness: 1.06,
+        displacementScale: 24,
+        displacementType: 'turbulence',
+        turbulenceFrequency: 0.008,
+        turbulenceOctaves: 1,
+        draggable: false
+      });
+      if (el.firstElementChild) el.firstElementChild.style.pointerEvents = 'none';
+    } catch (e) {}
+  });
+</script>
+<script src="site-club.js" defer></script>
+<script src="club-app.js" defer></script>
+</body>
+</html>

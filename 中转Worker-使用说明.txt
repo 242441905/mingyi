@@ -1,0 +1,29 @@
+为什么搜图 / 搜视频会报 CORS？
+--------------------------------
+s01s.cn 的接口没有给浏览器放跨域（CORS）响应头，也不处理 OPTIONS 预检，
+所以任何网页（包括 myi.j3.ink / github.io）用 fetch 直连都会被浏览器拦。
+这是 s01s 服务器的限制，不是站点代码的 bug。
+
+解决办法：自己搭一个免费的中转（Cloudflare Workers），三步：
+
+1. 打开 https://dash.cloudflare.com
+   → 左侧 Workers & Pages → Create → Workers → 起个名字（如 mayoi-api）→ Deploy
+
+2. 进这个 Worker → Edit code
+   把同目录「中转Worker.js」里的内容全部复制粘贴进去 → Deploy
+
+3. 拿到地址，比如：
+   https://mayoi-api.你的子域.workers.dev
+   打开 site.js，把这行：
+       var API_RELAY = '';
+   改成：
+       var API_RELAY = 'https://mayoi-api.你的子域.workers.dev/?url=';
+   （注意末尾要有 /?url=）
+
+然后重新上传/部署站点即可。
+一言 / 搜图 / 搜视频 的所有 s01s 请求会自动走这个中转。
+
+说明：
+· Cloudflare Workers 免费额度 10 万次/天，够用。
+· Worker 只放行 api.s01s.cn，别的地址会被拒绝，不会被当成公共代理滥用。
+· 换了自己的 Worker 地址后，浏览器里那句 CORS 提示就不会再出现了。

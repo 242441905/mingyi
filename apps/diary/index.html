@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>鸣依的小日记</title>
+<link rel="stylesheet" href="diary.css">
+<style>
+  .aether-back{max-width:680px;margin:14px auto 0;padding:0 14px;}
+  .aether-back a{display:inline-flex;align-items:center;gap:6px;font:600 13px/1 system-ui,-apple-system,"Segoe UI",sans-serif;
+    color:#666;text-decoration:none;background:#fff;border:1px solid #e6e6ee;border-radius:999px;padding:8px 14px;
+    transition:color .18s ease,border-color .18s ease,transform .18s ease;}
+  .aether-back a:hover{color:#222;border-color:#cfcfe0;transform:translateX(-2px);}
+  .aether-back .ab-dot{width:6px;height:6px;border-radius:50%;background:#333;}
+  @media (max-width:700px){.aether-back{margin-top:10px;}}
+</style>
+
+</head>
+<body>
+
+<div class="aether-back">
+  <a href="../../home.html"><span class="ab-dot"></span>返回 AETHER 作品档案</a>
+</div>
+
+<div class="app">
+
+<nav class="topnav">
+  <button class="nav-btn active" data-view="diary" onclick="switchView('diary')">
+    <span class="nav-icon">📔</span>
+    <span class="nav-text">日记本</span>
+  </button>
+  <button class="nav-btn" data-view="convert" onclick="switchView('convert')">
+    <span class="nav-icon">🔄</span>
+    <span class="nav-text">文字转换</span>
+  </button>
+</nav>
+
+<div class="view view-diary active" id="viewDiary">
+
+<header class="header">
+  <h1>鸣依的小日记</h1>
+  <div class="header-actions">
+    <button class="btn-ghost" id="btnSelect" onclick="toggleSelectMode()">多选</button>
+    <button class="btn-main" onclick="openEditor()">写日记</button>
+  </div>
+</header>
+
+<div class="toolbar">
+  <input type="text" class="search" id="search" placeholder="搜索标题、内容、标签" oninput="renderList()">
+  <span class="count" id="count"></span>
+</div>
+
+<div class="select-bar" id="selectBar">
+  <label class="check-all">
+    <input type="checkbox" id="checkAll" onchange="toggleAll(this.checked)">
+    <span>全选</span>
+  </label>
+  <span class="selected-info" id="selectedInfo">已选 0 篇</span>
+  <div class="select-actions">
+    <button class="btn-danger" onclick="deleteSelected()">删除所选</button>
+    <button class="btn-ghost" onclick="toggleSelectMode()">取消</button>
+  </div>
+</div>
+
+<main class="list" id="list"></main>
+
+<div class="empty" id="empty">
+  <p>还没有日记</p>
+</div>
+
+</div>
+
+<div class="view view-convert" id="viewConvert">
+
+<header class="header">
+  <h1>文字转换</h1>
+  <div class="header-actions">
+    <button class="btn-ghost" onclick="clearConvert()">清空</button>
+    <button class="btn-main" onclick="swapConvert()">交换</button>
+  </div>
+</header>
+
+<div class="convert-tabs" id="convertTabs">
+  <button class="ctab active" data-mode="unicode" onclick="switchConvert('unicode',this)">Unicode</button>
+  <button class="ctab" data-mode="utf8" onclick="switchConvert('utf8',this)">UTF-8</button>
+  <button class="ctab" data-mode="base64" onclick="switchConvert('base64',this)">Base64</button>
+  <button class="ctab" data-mode="url" onclick="switchConvert('url',this)">URL</button>
+</div>
+
+<div class="convert-body">
+  <div class="convert-field">
+    <label id="cLeftLabel">文字</label>
+    <textarea id="cLeft" placeholder="输入文字..." spellcheck="false"></textarea>
+  </div>
+  <div class="convert-arrow">⇅</div>
+  <div class="convert-field">
+    <label id="cRightLabel">编码</label>
+    <textarea id="cRight" placeholder="输入编码..." spellcheck="false"></textarea>
+  </div>
+</div>
+
+<div class="convert-tip" id="cTip">左右任意一栏输入，自动转换</div>
+
+</div>
+
+</div>
+
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="modalTitle">阅读</h3>
+      <div class="modal-head-right">
+        <button class="gear-btn" id="gearBtn" onclick="toggleGearMenu(event)">⚙️</button>
+        <button class="modal-close" onclick="closeEditor()">×</button>
+      </div>
+      <div class="gear-menu" id="gearMenu">
+        <button onclick="menuEdit()" id="menuEditBtn">✏️ 修改</button>
+        <button onclick="menuToggleLock()" id="menuLockBtn">🔒 锁定不删除</button>
+        <button onclick="menuDelete()" class="menu-danger" id="menuDeleteBtn">🗑️ 删除</button>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="read-view" id="readView"></div>
+      <input type="text" class="input-title" id="inputTitle" placeholder="标题">
+      <div class="meta">
+        <span class="date" id="modalDate"></span>
+        <div class="moods" id="moods">
+          <span class="mood" data-m="😊">😊</span>
+          <span class="mood" data-m="😌">😌</span>
+          <span class="mood" data-m="🥰">🥰</span>
+          <span class="mood" data-m="😢">😢</span>
+          <span class="mood" data-m="😤">😤</span>
+          <span class="mood" data-m="🤔">🤔</span>
+          <span class="mood" data-m="😴">😴</span>
+          <span class="mood" data-m="🌈">🌈</span>
+        </div>
+      </div>
+      <textarea class="input-content" id="inputContent" placeholder="今天发生了什么"></textarea>
+      <input type="text" class="input-tags" id="inputTags" placeholder="标签，用逗号分隔">
+    </div>
+    <div class="modal-foot">
+      <div class="foot-left">
+        <span class="lock-hint" id="lockHint"></span>
+      </div>
+      <div class="foot-right" id="readFoot">
+        <button class="btn-ghost" onclick="closeEditor()">关闭</button>
+      </div>
+      <div class="foot-right" id="editFoot" style="display:none;">
+        <button class="btn-ghost" onclick="cancelEdit()">取消</button>
+        <button class="btn-main" onclick="saveDiary()">保存</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="dlg" id="dlg">
+  <div class="dlg-box">
+    <div class="dlg-icon" id="dlgIcon">💬</div>
+    <div class="dlg-title" id="dlgTitle">提示</div>
+    <div class="dlg-msg" id="dlgMsg"></div>
+    <div class="dlg-actions" id="dlgActions"></div>
+  </div>
+</div>
+
+<script src="diary.js"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05080d">
+<title>断线回响 · OFFLINE ECHO</title>
+<link rel="stylesheet" href="offline-echo.css">
+</head>
+<body>
+
+<div class="app">
+
+  <header class="bar">
+    <a class="bar__back" href="../../home.html"><span class="bar__dot"></span>返回鸣依</a>
+    <span class="bar__tag mono">OFFLINE / NO SIGNAL</span>
+    <div class="bar__act">
+      <button type="button" class="ico" id="btnSound" aria-pressed="true" title="音效开关">♪</button>
+      <button type="button" class="ico" id="btnHelp" title="玩法说明">?</button>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <aside class="side">
+      <p class="kicker mono">OFFLINE ECHO · 01</p>
+      <h1 class="title">断线<br><span>回响</span></h1>
+      <p class="lede">断网之后，屏幕里还留着你的影子。</p>
+
+      <dl class="rules">
+        <div><dt class="mono">01</dt><dd>你每走一格，都会在地上留下轨迹。</dd></div>
+        <div><dt class="mono">02</dt><dd>紫色的<em>回声</em>会沿着轨迹追上来，碰到就断线。</dd></div>
+        <div><dt class="mono">03</dt><dd>金色光核 +100 分。每吃 3 个，多一道回声。</dd></div>
+        <div><dt class="mono">04</dt><dd>被围住就按<em>回响脉冲</em>，把过去整段抹掉。</dd></div>
+      </dl>
+
+      <p class="side__keys mono">
+        桌面：↑↓←→ / WASD 移动 ·空格脉冲 · P 暂停<br>
+        手机：屏幕下方方向键，可直接在棋盘上滑动
+      </p>
+    </aside>
+
+    <section class="play">
+
+      <div class="hud">
+        <div class="hud__cell">
+          <span class="mono">SCORE</span>
+          <b id="hudScore">0</b>
+        </div>
+        <div class="hud__cell">
+          <span class="mono">BEST</span>
+          <b id="hudBest">0</b>
+        </div>
+        <div class="hud__cell">
+          <span class="mono">ECHO</span>
+          <b id="hudEcho">1</b>
+        </div>
+        <button type="button" class="hud__cell hud__cell--pulse" id="hudPulse" title="释放回响脉冲（空格）">
+          <span class="mono">PULSE</span>
+          <b>×<i id="hudPulseNum">2</i></b>
+        </button>
+      </div>
+
+      <div class="stage" id="stage">
+        <canvas id="board" width="600" height="600" aria-label="断线回响棋盘"></canvas>
+        <div class="overlay is-on" id="overlay">
+          <div class="panel" role="dialog" aria-modal="true" aria-labelledby="panelTitle">
+            <p class="panel__k mono" id="panelK">OFFLINE ECHO</p>
+            <h2 class="panel__t" id="panelTitle">断线回响</h2>
+            <p class="panel__d" id="panelDesc">断网之后，你的影子还在走。</p>
+            <ul class="panel__list" id="panelList">
+              <li>方向键 / WASD 走一格，吃金色光核</li>
+              <li>紫色回声是你几秒前的路线，碰到就结束</li>
+              <li>空格释放脉冲，把过去抹掉（次数有限）</li>
+            </ul>
+            <div class="panel__stats" id="panelStats" hidden></div>
+            <button type="button" class="btn" id="panelBtn">开始游戏</button>
+            <p class="panel__h mono" id="panelHint">也可直接点棋盘上相邻的格子</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pad" id="pad" aria-label="虚拟方向键">
+        <button type="button" class="pad__b pad__up" data-dir="up" aria-label="上">▲</button>
+        <button type="button" class="pad__b pad__left" data-dir="left" aria-label="左">◀</button>
+        <button type="button" class="pad__b pad__pulse" id="padPulse" aria-label="回响脉冲">◉</button>
+        <button type="button" class="pad__b pad__right" data-dir="right" aria-label="右">▶</button>
+        <button type="button" class="pad__b pad__down" data-dir="down" aria-label="下">▼</button>
+      </div>
+
+      <p class="hint mono" id="hint">按方向键开始 ·第一步之后，回声就会出现</p>
+
+    </section>
+  </main>
+
+  <footer class="foot mono">
+    <span>离线小游戏 / 纯静态</span>
+    <span>ECHO GRID 9×9</span>
+  </footer>
+
+</div>
+
+<script src="offline-echo.js"></script>
+</body>
+</html>

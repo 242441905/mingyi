@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>鸣依 · MAYOI — 个人主页</title>
+<meta name="description" content="鸣依 · 个人主页。壁纸、日语学习、作品、工具、赞赏，都在这一页。">
+<meta name="theme-color" content="#eef3fb">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<!-- 顶部导航：分类 + 搜索引擎 -->
+<header class="topbar" id="topbar">
+  <a class="tb-logo" href="#top"><i class="tb-dot"></i><b>鸣依</b><small>MAYOI</small></a>
+  <nav class="tb-links" id="tbLinks">
+    <a href="#tip" class="hot">赞赏</a>
+    <a href="#wall" class="hot">壁纸</a>
+    <a href="#jp">日语</a>
+    <a href="#works">作品</a>
+    <a href="#about">关于</a>
+    <a href="#skills">技能</a>
+    <a href="#album">相册</a>
+    <a href="#tools">搜图</a>
+    <a href="#vsearch">搜视频</a>
+    <a href="club.html">社区</a>
+    <a href="#links">入口</a>
+    <a href="#guest">留言</a>
+    <a href="#contact">联系</a>
+  </nav>
+  <div class="tb-search" id="tbSearch">
+    <button type="button" class="tb-eng" id="tbEngine" title="点击切换搜索引擎">Bing</button>
+    <input id="tbQ" placeholder="搜索…" aria-label="搜索" autocomplete="off">
+    <button type="button" class="tb-go" id="tbGo" aria-label="搜索"><i class="css-search"></i></button>
+  </div>
+  <button type="button" class="tb-sbtn" id="tbSbtn" aria-label="打开搜索"><i class="css-search"></i></button>
+</header>
+
+<div class="wrap" id="top">
+
+  <!-- ===== 左栏 sidebar ===== -->
+  <aside class="side">
+    <div class="logo" aria-hidden="true"></div>
+    <h1 class="sname">鸣依 <span>MAYOI</span></h1>
+    <p class="sdesc">自学编程 × 日语学习者</p>
+    <div class="stag">
+      <span>self_taught</span><span>jp_learner</span><span>static_site</span><span>前端</span><span>日语</span>
+    </div>
+    <div class="sicons">
+      <a href="mailto:242441905@qq.com" title="邮箱"><span class="sic">邮</span></a>
+      <a href="https://link3.cc/taffy" target="_blank" rel="noopener" title="社交链接"><span class="sic">链</span></a>
+      <a href="https://afdian.com/a/dendai" target="_blank" rel="noopener" title="爱发电"><span class="sic">赞</span></a>
+      <a href="#tools" title="搜图"><span class="sic">搜</span></a>
+    </div>
+    <!-- 时间线（记录） -->
+    <div class="card timeline">
+      <div class="tl-item"><span class="dot"></span><b>手写完整静态站点</b><i>2026.07</i></div>
+      <div class="tl-item"><span class="dot"></span><b>日语打卡成习惯</b><i>2026</i></div>
+      <div class="tl-item"><span class="dot"></span><b>重学 CSS 布局</b><i>2025</i></div>
+      <div class="tl-item"><span class="dot"></span><b>五十音过关</b><i>2025</i></div>
+      <div class="tl-item"><span class="dot"></span><b>决定自学编程</b><i>2024</i></div>
+    </div>
+    <!-- 音乐播放器 · 本地 Clear（平时只显示一个小条，点击展开） -->
+    <div class="music-card card" id="musicCard">
+      <div class="music-head" id="musicHead" role="button" tabindex="0" aria-expanded="false" aria-controls="musicBody" title="点击展开音乐播放器">
+        <div class="album" id="albumWrap"><img src="images/disc.png" alt="专辑封面" id="albumArt"></div>
+        <div class="mhead">
+          <span class="mnow">NOW PLAYING</span>
+          <div class="mtitle"><b id="trkName">Clear</b><span id="trkArtist">本地 · BGM</span></div>
+        </div>
+        <i class="mchev" aria-hidden="true"></i>
+      </div>
+      <div class="music-main music-body" id="musicBody">
+        <div class="mtime"><span id="curT">0:00</span><span id="durT">0:00</span></div>
+        <div class="mbar" id="mBar" role="slider" aria-label="播放进度"><i id="mFill"></i><b id="mThumb"></b></div>
+        <div class="mbtns">
+          <button id="mLoop" title="循环模式">循环</button>
+          <button id="mPrev" aria-label="上一首"><i class="mico prev"></i></button>
+          <button id="mPlay" class="mplay" aria-label="播放"><i class="mico play"></i></button>
+          <button id="mNext" aria-label="下一首"><i class="mico next"></i></button>
+          <button id="mLyrBtn" title="歌词">词</button>
+          <button id="mListBtn" aria-label="播放列表"><i class="mico list"></i></button>
+        </div>
+        <div class="mlyric" id="mLyric"><div class="mlyric-in" id="mLyricIn"><p class="lyr-tip">加载歌词…</p></div></div>
+        <div class="mlist" id="mList" hidden></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===== 右 content ===== -->
+  <main class="content">
+<div class="chead">
+      <div class="welcome">Hello, I'm <span class="gtxt">鸣依</span></div>
+      <div class="cdesc"><span class="purple">Full Stack</span> Learner · 从零开始，一点点写出来。</div>
+      <div class="cdesc">这里放我写过的东西、学到哪了，以及正在用的工具。</div>
+      <div class="quote-bar">
+        <span class="qmark">“</span>
+        <span class="qtext" id="quoteText">正在获取一言…</span>
+        <button id="quoteRefresh" aria-label="换一条一言" title="换一条">换</button>
+      </div>
+    </div>
+
+    <!-- 置顶双入口：社区 / 赞赏 -->
+    <div class="duo">
+      <a class="duo-card duo-club" href="club.html">
+        <span class="duo-glow" aria-hidden="true"></span>
+        <span class="duo-k">COMMUNITY · 置顶</span>
+        <span class="duo-t">社区</span>
+        <span class="duo-d">发帖 · 评论 · 点赞 · 每日签到</span>
+        <span class="duo-go">进入社区 →</span>
+      </a>
+      <a class="duo-card duo-tip" href="#tip">
+        <span class="duo-glow" aria-hidden="true"></span>
+        <span class="duo-k">SUPPORT · 置顶</span>
+        <span class="duo-t">赞赏</span>
+        <span class="duo-d">如果这个站帮到了你，可以请我喝杯水</span>
+        <span class="duo-go">去赞赏 →</span>
+      </a>
+    </div>
+
+    <!-- 置顶① 赞赏（爱发电） -->
+    <section id="tip">
+      <div class="sec-head"><span class="sec-dot"></span>赞赏 <span class="pin">置顶</span><small>SUPPORT</small></div>
+      <div class="card tip-card">
+        <i class="css-heart tip-emoji"></i>
+        <div class="tip-copy">
+          <h3>如果这个站，曾帮到过你。</h3>
+          <p>站里的东西全部免费，也没有广告。如果确实帮到了你，可以在爱发电支持一下；不方便也完全没关系。</p>
+        </div>
+        <a class="afdian-btn" href="https://afdian.com/a/dendai" target="_blank" rel="noopener">爱发电 · 支持我</a>
+      </div>
+    </section>
+
+    <!-- 置顶② 壁纸 -->
+    <section id="wall">
+      <div class="sec-head"><span class="sec-dot"></span>壁纸 <span class="pin">置顶</span><small>WALLPAPER</small></div>
+      <div class="wall-grid" id="wallGrid"></div>
+    </section>
+
+    <!-- 日语学习进度 -->
+    <section id="jp">
+      <div class="sec-head"><span class="sec-dot"></span>日语学习进度 <small>日本語の進捗</small></div>
+      <div class="jp-grid">
+        <div class="card jp-card">
+          <h3>五十音 <span>90%</span></h3>
+          <div class="sub">平假名 ✓ 片假名 进行中</div>
+          <div class="bar"><i style="--w:90%"></i></div>
+        </div>
+        <div class="card jp-card">
+          <h3>单词量 <span>480 词</span></h3>
+          <div class="sub">目标 N5 → N4</div>
+          <div class="bar"><i style="--w:48%"></i></div>
+        </div>
+        <div class="card jp-card">
+          <h3>语法 <span>N5 · 进行中</span></h3>
+          <div class="sub">助词 → 短句 → 时态</div>
+          <div class="bar"><i style="--w:35%"></i></div>
+        </div>
+        <div class="card jp-card">
+          <h3>每日打卡 <span>连续 12 天</span></h3>
+          <div class="sub">每天背点单词、读点原文</div>
+          <div class="checkin">
+            <i class="done">一</i><i class="done">二</i><i class="done">三</i><i class="done">四</i><i class="done">五</i><i>六</i><i>日</i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 作品 · 互动画廊 -->
+    <section id="works">
+      <div class="sec-head"><span class="sec-dot"></span>作品 <small>WORKS · GALLERY</small></div>
+      <div class="gallery" id="gallery">
+        <div class="g-stage" id="gStage">
+          <div class="g-slide on"><img src="images/01.jpg" alt="海与风" draggable="false"></div>
+          <div class="g-slide"><img src="images/02.jpg" alt="闭眼" loading="lazy" draggable="false"></div>
+          <div class="g-slide"><img src="images/03.jpg" alt="雪刃" loading="lazy" draggable="false"></div>
+          <span class="g-count" id="gCount">01 / 03</span>
+          <span class="g-zoom">点击放大</span>
+          <button class="g-arrow g-prev" id="gPrev" aria-label="上一张">‹</button>
+          <button class="g-arrow g-next" id="gNext" aria-label="下一张">›</button>
+          <div class="g-dots" id="gDots">
+            <i class="on" data-i="0"></i><i data-i="1"></i><i data-i="2"></i>
+          </div>
+        </div>
+        <div class="g-info card" id="gInfo">
+          <div class="g-title"><b id="gTitle">海与风</b><em id="gEn">SEA / WIND</em></div>
+          <p id="gDesc">海边的银发少女，风起的时候，她第一次听见了远方。</p>
+          <div class="g-tags" id="gTags"><span>海边</span><span>银发</span><span>风</span></div>
+        </div>
+        <div class="g-thumbs" id="gThumbs">
+          <button class="on" data-i="0"><img src="images/01.jpg" alt="海与风"></button>
+          <button data-i="1"><img src="images/02.jpg" alt="闭眼"></button>
+          <button data-i="2"><img src="images/03.jpg" alt="雪刃"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 关于 -->
+    <section id="about">
+      <div class="sec-head"><span class="sec-dot"></span>关于 <small>ABOUT ME</small></div>
+      <div class="about-grid">
+        <article class="card">
+          <span class="ph">PHASE 01</span>
+          <h3>我是谁</h3>
+          <p>不是科班，没有固定课表。白天摸代码，晚上学日语，靠一个个小项目把知识钉牢。</p>
+        </article>
+        <article class="card">
+          <span class="ph">PHASE 02</span>
+          <h3>为什么做这个站</h3>
+          <p>把学过的、做过的、卡住过的东西摊开放在一页上。它既是练习，也是我给自己的进度表。</p>
+        </article>
+        <article class="card">
+          <span class="ph">PHASE 03</span>
+          <h3>我的三条规矩</h3>
+          <ul>
+            <li><b>01</b>先做出来，再做好看</li>
+            <li><b>02</b>看不懂就拆开，抄一遍</li>
+            <li><b>03</b>每天都要留下一点记录</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- 技能 -->
+    <section id="skills">
+      <div class="sec-head"><span class="sec-dot"></span>技能 <small>SKILLS</small></div>
+      <div class="skills-grid">
+        <article class="card"><h3>/ 01 · HTML / CSS</h3><p>能独立写响应式页面：Flex、Grid、媒体查询、CSS 变量。这个站就是手写的。</p><div class="bar"><i style="--w:82%"></i></div></article>
+        <article class="card"><h3>/ 02 · JavaScript</h3><p>原生 JS：DOM 操作、事件、滚动监听、localStorage。异步和模块化还在补。</p><div class="bar"><i style="--w:56%"></i></div></article>
+        <article class="card"><h3>/ 03 · 日语</h3><p>五十音 → 助词 → 短句。每天背点单词、读点原文，想把语法理顺。</p><div class="bar"><i style="--w:48%"></i></div></article>
+        <article class="card"><h3>/ 04 · 工具与记录</h3><p>Git 目前到 add / commit / push；用 Markdown 记笔记，喜欢把学习过程留下来。</p><div class="bar"><i style="--w:60%"></i></div></article>
+      </div>
+    </section>
+
+    <!-- 工具 · 搜图 -->
+    <section id="tools">
+      <div class="sec-head"><span class="sec-dot"></span>搜图 <small>IMAGE SEARCH</small></div>
+      <p class="sec-note">输入关键词，直接返回图片（点击图片看大图）。</p>
+      <div class="card tool" style="max-width:520px;">
+        <div style="display:flex;gap:8px;">
+          <input id="dtMsg" placeholder="输入关键词，如：猫" style="margin-top:0;flex:1;">
+          <button class="run-btn" id="dtRun" style="margin-top:0;padding:8px 22px;flex-shrink:0;"><i class="css-search"></i>搜图</button>
+        </div>
+        <div class="spiral-wrap" id="spiralWrap">
+          <div class="spiral-stage" id="spiralStage">
+            <div class="spiral" id="dtOut"></div>
+            <span class="s-hint">上下滑动 · 浏览照片</span>
+          </div>
+        </div>
+        <div class="search-msg" id="dtStatus"></div>
+      </div>
+    </section>
+
+    <!-- 搜视频（s01s /v1/zyxl：随机视频） -->
+    <section id="vsearch">
+      <div class="sec-head"><span class="sec-dot"></span>搜视频 <small>VIDEO SEARCH</small></div>
+      <p class="sec-note">点一下「搜视频」，随机来一条可播放的视频（接口 /v1/zyxl，可反复点换一条）。</p>
+      <div class="card tool" style="max-width:720px;">
+        <div style="display:flex;gap:8px;">
+          <input id="vsKw" placeholder="关键词（这个接口是随机视频，可留空）" style="margin-top:0;flex:1;">
+          <button class="run-btn" id="vsRun" style="margin-top:0;padding:8px 22px;flex-shrink:0;"><i class="css-search"></i>搜视频</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 入口 -->
+    <section id="links">
+      <div class="sec-head"><span class="sec-dot"></span>入口 <small>PORTALS</small></div>
+      <div class="links-grid">
+        <a class="link-card card" href="apps/diary/index.html"><span class="ic">日</span><h3>工具 · 日记本</h3><p>日记本 + 文字转换，一个自用的小工具页。</p><span class="go">进入 →</span></a>
+        <a class="link-card card" href="apps/backdrop/index.html"><span class="ic">实</span><h3>实验 · Backdrop</h3><p>毛玻璃 / 液态玻璃特效的实验室。</p><span class="go">进入 →</span></a>
+        <a class="link-card card" href="apps/echo/index.html"><span class="ic">游</span><h3>游戏 · Echo</h3><p>一个音游风格的小游戏。</p><span class="go">进入 →</span></a>
+        <a class="link-card card" href="club.html"><span class="ic">社</span><h3>社区 · 论坛</h3><p>发帖、评论、点赞、每日签到。</p><span class="go">进入 →</span></a>
+      </div>
+    </section>
+
+    <!-- 相册 · 记忆墙 -->
+    <section id="album">
+      <div class="sec-head"><span class="sec-dot"></span>相册 <small>MEMORY WALL</small></div>
+      <div class="album-grid" id="albumGrid"></div>
+    </section>
+
+    <!-- 联系 -->
+    <section id="contact">
+      <div class="sec-head"><span class="sec-dot"></span>联系 <small>SAY HI</small></div>
+      <div class="contact-grid">
+        <div class="card"><span class="k">MAIL</span><b>242441905@qq.com</b><button class="copy-mini" data-copy="242441905@qq.com">复制邮箱</button></div>
+        <a class="card" href="https://link3.cc/taffy" target="_blank" rel="noopener"><span class="k">SOCIAL</span><b>link3.cc/taffy</b></a>
+        <div class="card"><span class="k">STATUS</span><b>随时欢迎交流 ✦</b></div>
+      </div>
+    </section>
+
+        <!-- 留言板 -->
+    <section id="guest">
+      <div class="sec-head"><span class="sec-dot"></span>留言板 <small>LEAVE A FOOTPRINT</small></div>
+      <p class="sec-note">留言通过 GitHub Issues 保存：点「留言」会跳转到 GitHub 帮你填好，登录 GitHub 账号后提交即可。</p>
+      <div class="card guest-card">
+        <div class="guest-form">
+          <input id="gName" placeholder="你的名字（可选）" maxlength="20">
+          <textarea id="gMsg" placeholder="留下你的足迹…" rows="2" maxlength="200"></textarea>
+          <button class="run-btn" id="gSend">留言</button>
+        </div>
+        <div class="guest-list" id="guestList"></div>
+      </div>
+    </section>
+
+    <footer>鸣依 © 2026 · 自学编程 × 日语学习 · MAYOI × NINETEEN</footer>
+  </main>
+</div>
+
+<!-- 灯箱 -->
+<div id="lightbox"><img id="lbImg" alt="壁纸大图"></div>
+
+<!-- 搜视频 · 弹窗 -->
+<div class="vmodal" id="vsModal" hidden>
+  <div class="vmodal-back" id="vsBack"></div>
+  <div class="vmodal-box" role="dialog" aria-modal="true" aria-label="搜视频">
+    <button type="button" class="vmodal-x" id="vsClose" aria-label="关闭视频">×</button>
+    <div class="vmodal-stage">
+      <div class="vmodal-load" id="vsLoad"><i></i><span>正在找视频…</span></div>
+      <video id="vsVideo" controls playsinline preload="metadata"></video>
+      <p class="vmodal-msg" id="vsMsg" hidden></p>
+    </div>
+  </div>
+</div>
+
+<!-- AI对话：右下角悬浮球 + 聊天窗 -->
+<button type="button" class="ai-fab" id="aiFab" aria-label="打开 AI对话" title="AI对话">
+  <span class="ai-fab-orb" aria-hidden="true"></span>
+  <span class="ai-fab-txt">AI</span>
+  <span class="ai-fab-dot" aria-hidden="true"></span>
+</button>
+<section class="ai-panel" id="aiPanel" hidden aria-label="AI对话">
+  <header class="ai-head">
+    <div class="ai-who">
+      <span class="ai-avatar"><img src="images/disc.png" alt="鸣依"></span>
+      <span class="ai-meta"><b>鸣依 · AI</b><small>MAYOI'S DIGITAL TWIN</small></span>
+    </div>
+    <button type="button" class="ai-x" id="aiClose" aria-label="关闭 AI对话">×</button>
+  </header>
+  <div class="ai-msgs" id="aiMsgs"></div>
+  <div class="ai-foot">
+    <div class="ai-inbox">
+      <textarea id="aiInput" rows="1" placeholder="你好呀！有想了解的尽管问我哈~"></textarea>
+      <button type="button" class="ai-send" id="aiSend" aria-label="发送">➤</button>
+    </div>
+    <div class="ai-limit">每日限30次对话 · 照顾下 AI算力哟</div>
+  </div>
+</section>
+
+<script src="site.js" defer></script>
+<script src="site-ai.js" defer></script>
+</body>
+</html>
