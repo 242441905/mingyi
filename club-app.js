@@ -109,7 +109,9 @@
         : '登录后可签到、发帖、看消息';
     }
     var bb = $('caBindBox');
-    if (bb) bb.hidden = !(u && !u.email);
+    var cp = $('cpEmail');
+    var bound = !!(u && u.email) || (cp && cp.textContent.indexOf('已绑定') === 0);
+    if (bb) bb.hidden = !(u && !bound);
   }
 
   function syncNameInput() {
@@ -202,6 +204,8 @@
         var u = getUser();
         if (u) { u.email = em; localStorage.setItem('mayoiLC.user', JSON.stringify(u)); }
       } catch (e) {}
+      var bb = $('caBindBox');
+      if (bb) bb.hidden = true;
       setTimeout(function () { location.reload(); }, 700);
     }).catch(function (e) { bmsg('绑定失败：' + e.message); });
   });
