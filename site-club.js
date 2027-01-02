@@ -9,7 +9,7 @@
   'use strict';
 
   /* App ID / Client Key 不放在前端：由本站 /api/like.php 在服务端补上 */
-  var BASE = '/api/like.php?path=';
+  var BASE = 'https://myi.j3.ink/api/like.php?path=';
 
   var $ = function (id) { return document.getElementById(id); };
 

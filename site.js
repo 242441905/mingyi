@@ -9,7 +9,7 @@
      s01s 的 API Key 不再写在前端代码里：
      由本站的 /api/s01s.php 在服务端带 Key 转发（源码开源时不包含密钥）。 */
   function apiTarget(path) {
-    return '/api/s01s.php?path=' + encodeURIComponent(path);
+    return 'https://myi.j3.ink/api/s01s.php?path=' + encodeURIComponent(path);
   }
   function corsTip() {
     return '接口暂时连不上，稍后再试。';
