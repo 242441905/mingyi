@@ -108,6 +108,8 @@
         ? ('UID ' + (u.uid === undefined ? '-' : u.uid) + ' · 积分 ' + (u.quota || 0) + ' · 余额 ' + (u.balance || 0))
         : '登录后可签到、发帖、看消息';
     }
+    var bb = $('caBindBox');
+    if (bb) bb.hidden = !(u && !u.email);
   }
 
   function syncNameInput() {
@@ -159,6 +161,49 @@
       else localStorage.removeItem('mayoiLC.displayName');
     } catch (e) {}
     renderIdentity();
+  });
+
+  /* ---------- 绑定邮箱 ---------- */
+  function lcApi(path, body) {
+    var tk = '';
+    try { tk = localStorage.getItem('mayoiLC.token') || ''; } catch (e) {}
+    var headers = { 'Content-Type': 'application/json' };
+    if (tk) headers['Authorization'] = 'Bearer ' + tk;
+    return fetch('https://myi.j3.ink/api/like.php?path=' + encodeURIComponent(path), {
+      method: 'POST', headers: headers,
+      body: JSON.stringify(body || {})
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j || j.code !== 0) throw new Error((j && j.message) || ('code ' + (j && j.code)));
+      return j.data;
+    });
+  }
+  var bindMsg = $('caBindMsg');
+  function bmsg(t) { if (bindMsg) bindMsg.textContent = t || ''; }
+  var bindSend = $('caBindSend');
+  if (bindSend) bindSend.addEventListener('click', function () {
+    var em = ($('caBindEmail') && $('caBindEmail').value || '').trim();
+    var pw = ($('caBindPass') && $('caBindPass').value || '');
+    if (!em || !pw) { bmsg('请填邮箱和当前密码'); return; }
+    bmsg('发送中…');
+    lcApi('/user/email/bind', { email: em, password: pw }).then(function (d) {
+      bmsg((d && d.message) ? d.message : '验证码已发送，请查收邮箱');
+    }).catch(function (e) { bmsg('发送失败：' + e.message); });
+  });
+  var bindDo = $('caBindDo');
+  if (bindDo) bindDo.addEventListener('click', function () {
+    var em = ($('caBindEmail') && $('caBindEmail').value || '').trim();
+    var pw = ($('caBindPass') && $('caBindPass').value || '');
+    var code = ($('caBindCode') && $('caBindCode').value || '').trim();
+    if (!em || !pw || !code) { bmsg('邮箱、密码、验证码都要填'); return; }
+    bmsg('绑定中…');
+    lcApi('/user/email/bind', { email: em, code: code, password: pw }).then(function () {
+      bmsg('绑定成功');
+      try {
+        var u = getUser();
+        if (u) { u.email = em; localStorage.setItem('mayoiLC.user', JSON.stringify(u)); }
+      } catch (e) {}
+      setTimeout(function () { location.reload(); }, 700);
+    }).catch(function (e) { bmsg('绑定失败：' + e.message); });
   });
 
   /* ---------- 搜索 + 分类 ---------- */

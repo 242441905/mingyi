@@ -136,6 +136,20 @@
       <span><i>最近登录</i><b id="cpLast">-</b></span>
     </div>
 
+    <div class="ca-bind" id="caBindBox" hidden>
+      <div class="cl-cardhead"><span class="cl-lab">EMAIL</span><h3>绑定邮箱</h3></div>
+      <input id="caBindPass" type="password" placeholder="当前密码（验证身份）" autocomplete="current-password">
+      <div class="ca-bindrow">
+        <input id="caBindEmail" placeholder="你的邮箱" inputmode="email" autocomplete="email">
+        <button class="mini-btn" id="caBindSend">发验证码</button>
+      </div>
+      <div class="ca-bindrow">
+        <input id="caBindCode" placeholder="邮箱验证码" inputmode="numeric">
+        <button class="mini-btn" id="caBindDo">确认绑定</button>
+      </div>
+      <p class="club-msg" id="caBindMsg"></p>
+    </div>
+
     <div class="club-login" id="clubLoginBox">
       <input id="clubInputName" placeholder="用户名" autocomplete="username">
       <input id="clubInputPass" type="password" placeholder="密码（至少8位）" autocomplete="current-password">

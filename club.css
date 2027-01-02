@@ -281,6 +281,12 @@ body.club::after {
 .ca-nameedit input { flex: 1; margin-top: 0 !important; }
 .ca-nameedit .mini-btn { flex-shrink: 0; }
 
+.ca-bind { margin-top: 12px; padding-top: 12px; border-top: 1px dashed rgba(255, 255, 255, .12); }
+.ca-bind[hidden] { display: none; }
+.ca-bindrow { display: flex; gap: 8px; margin-top: 8px; }
+.ca-bindrow input { flex: 1; margin-top: 0 !important; }
+.ca-bindrow .mini-btn { flex-shrink: 0; }
+
 /* 手机 */
 @media (max-width: 700px) {
   .ca-top { gap: 6px; padding: 8px 10px; padding-top: calc(8px + env(safe-area-inset-top)); }
