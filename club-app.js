@@ -19,9 +19,80 @@
     b.addEventListener('click', function () { showPanel(b.getAttribute('data-tab')); });
   });
 
-  /* ---------- 浮层 ---------- */
-  function openSheet(id) { var s = $(id); if (s) s.hidden = false; }
-  function closeSheet(id) { var s = $(id); if (s) s.hidden = true; }
+  /* ---------- 浮层（资料：水滴展开 / 收拢 + 粒子） ---------- */
+  function dropOrigin(box) {
+    var ab = $('caAvatarBtn');
+    var abr = ab ? ab.getBoundingClientRect() : null;
+    var br = box.getBoundingClientRect();
+    var gx = abr ? abr.left + abr.width / 2 : window.innerWidth - 24;
+    var gy = abr ? abr.top + abr.height / 2 : 24;
+    return { x: Math.round(gx - br.left), y: Math.round(gy - br.top), gx: gx, gy: gy };
+  }
+  function dropBurst(x, y, inward) {
+    var n = 14;
+    for (var i = 0; i < n; i++) {
+      var p = document.createElement('span');
+      p.className = 'drop-particle';
+      var a = (Math.PI * 2) * i / n + Math.random() * 0.4;
+      var r = 26 + Math.random() * 34;
+      var dx = Math.cos(a) * r, dy = Math.sin(a) * r;
+      p.style.left = x + 'px';
+      p.style.top = y + 'px';
+      document.body.appendChild(p);
+      try {
+        var kf = inward
+          ? [{ transform: 'translate(-50%,-50%) translate(' + dx + 'px,' + dy + 'px) scale(.4)', opacity: 0 },
+             { transform: 'translate(-50%,-50%) scale(1)', opacity: .9 }]
+          : [{ transform: 'translate(-50%,-50%) scale(1)', opacity: .9 },
+             { transform: 'translate(-50%,-50%) translate(' + dx + 'px,' + dy + 'px) scale(.2)', opacity: 0 }];
+        p.animate(kf, { duration: 520, easing: 'cubic-bezier(.2,.8,.3,1)' });
+      } catch (e) {}
+      (function (el) { setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 640); })(p);
+    }
+  }
+  function waterOpen(box) {
+    var o = dropOrigin(box);
+    var R = Math.ceil(Math.max(box.offsetWidth, box.offsetHeight) * 1.8) + 40;
+    box.style.animation = 'none';
+    try {
+      box.animate([
+        { clipPath: 'circle(0px at ' + o.x + 'px ' + o.y + 'px)', opacity: .4 },
+        { clipPath: 'circle(' + R + 'px at ' + o.x + 'px ' + o.y + 'px)', opacity: 1 }
+      ], { duration: 520, easing: 'cubic-bezier(.2,.9,.3,1)' });
+    } catch (e) {}
+    dropBurst(o.gx, o.gy, false);
+  }
+  function waterClose(box, done) {
+    var o = dropOrigin(box);
+    var R = Math.ceil(Math.max(box.offsetWidth, box.offsetHeight) * 1.8) + 40;
+    var finished = false;
+    function fin() { if (finished) return; finished = true; done(); }
+    try {
+      var a = box.animate([
+        { clipPath: 'circle(' + R + 'px at ' + o.x + 'px ' + o.y + 'px)', opacity: 1 },
+        { clipPath: 'circle(0px at ' + o.x + 'px ' + o.y + 'px)', opacity: .35 }
+      ], { duration: 420, easing: 'cubic-bezier(.6,0,.9,.3)' });
+      a.onfinish = fin;
+      setTimeout(fin, 460);
+    } catch (e) { fin(); }
+    dropBurst(o.gx, o.gy, true);
+  }
+  function openSheet(id) {
+    var s = $(id); if (!s) return;
+    s.hidden = false;
+    if (id === 'caSheet') {
+      var box = s.querySelector('.ca-sheet-box');
+      if (box) waterOpen(box);
+    }
+  }
+  function closeSheet(id) {
+    var s = $(id); if (!s || s.hidden) return;
+    if (id === 'caSheet') {
+      var box = s.querySelector('.ca-sheet-box');
+      if (box) { waterClose(box, function () { s.hidden = true; }); return; }
+    }
+    s.hidden = true;
+  }
   document.querySelectorAll('[data-close]').forEach(function (el) {
     el.addEventListener('click', function () { closeSheet(el.getAttribute('data-close')); });
   });

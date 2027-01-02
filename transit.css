@@ -1,0 +1,8 @@
+/* ============================================================
+   页面切换 · 水墨展开过渡
+   ============================================================ */
+.ink-veil {
+  position: fixed; inset: 0; z-index: 9999; pointer-events: none;
+  background: #0a0c12; opacity: 0;
+  will-change: clip-path, opacity;
+}
