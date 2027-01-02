@@ -52,7 +52,7 @@
     if (!a) return;
     var href = a.getAttribute('href') || '';
     if (a.target && a.target !== '_self') return;
-    if (href === 'club.html' || href === 'home.html') {
+    if (href.indexOf('http') !== 0 && /\.html(?:[?#]|$)/.test(href)) {
       e.preventDefault();
       var x = e.clientX || window.innerWidth / 2;
       var y = e.clientY || window.innerHeight / 2;
