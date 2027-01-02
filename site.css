@@ -956,6 +956,13 @@ button, a { touch-action: manipulation; }
   .duo-go { font-size: 10.5px; padding-top: 6px; }
 }
 
+/* 修正：滚动字幕把 .content 撑成超宽（移动端 .wrap 是 column + flex-start） */
+body { overflow-x: hidden; }
+@media (max-width: 900px) {
+  .wrap { align-items: stretch; }
+  .content { width: 100%; min-width: 0; }
+}
+
 /* ============================================================
    全局背景：模糊
    ============================================================ */
